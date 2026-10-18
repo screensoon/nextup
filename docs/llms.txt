@@ -35,8 +35,12 @@ is stored encrypted rather than in an environment file.
 ## Links
 
 - Site: https://screensoon.lightmorphic.com/
-- Source: https://github.com/lightmorphic/screensoon
-- Licence: https://github.com/lightmorphic/screensoon/blob/main/LICENSE
+- Image: https://github.com/gh-lm/screensoon/pkgs/container/screensoon
+- What's new: https://screensoon.lightmorphic.com/whats-new.html
+- Documentation: https://screensoon.lightmorphic.com/documentation.html
+- Runbook: https://screensoon.lightmorphic.com/runbook.html
+- Security: https://screensoon.lightmorphic.com/security.html
+- Licence: https://screensoon.lightmorphic.com/licence.html
 - Contact: https://screensoon.lightmorphic.com/complaints.html
 
 Published by Lightmorphic Ltd, registered in England and Wales, company number

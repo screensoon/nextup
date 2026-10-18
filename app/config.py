@@ -11,7 +11,7 @@ PORT = int(os.environ.get("SCREENSOON_PORT", "8080"))
 
 HTTPS_ONLY = os.environ.get("SCREENSOON_HTTPS_ONLY", "0").strip().lower() in {"1", "true", "yes", "on"}
 
-SYNC_INTERVAL_HOURS = int(os.environ.get("SCREENSOON_SYNC_HOURS", "12"))
+SYNC_INTERVAL_HOURS = 12
 
 DEFAULT_USERNAME = "admin"
 DEFAULT_PASSWORD = "screensoon"
