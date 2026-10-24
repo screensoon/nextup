@@ -1,4 +1,4 @@
-"""Screen Soon - a personal TV and film tracker."""
+"""Screen Soon - a personal TV and movie tracker."""
 import os
 import secrets as pysecrets
 from datetime import datetime
