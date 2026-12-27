@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://screensoon.lightmorphic.com/sitemap.xml
+Sitemap: https://screensoon.com/sitemap.xml

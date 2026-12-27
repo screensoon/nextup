@@ -1,15 +1,18 @@
 """Runtime configuration."""
 import os
 
-DATA_DIR = os.environ.get("SCREENSOON_DATA_DIR", "/data")
+def _env(name, default):
+    return os.environ.get(f"SCREENSOON_{name}", os.environ.get(f"NEXTUP_{name}", default))
+
+DATA_DIR = _env("DATA_DIR", "/data")
 DB_PATH = os.path.join(DATA_DIR, "screensoon.db")
 CACHE_DIR = os.path.join(DATA_DIR, "images")
 KEY_PATH = os.path.join(DATA_DIR, "secret.key")
 
-HOST = os.environ.get("SCREENSOON_HOST", "0.0.0.0")
-PORT = int(os.environ.get("SCREENSOON_PORT", "8080"))
+HOST = _env("HOST", "0.0.0.0")
+PORT = int(_env("PORT", "8080"))
 
-HTTPS_ONLY = os.environ.get("SCREENSOON_HTTPS_ONLY", "0").strip().lower() in {"1", "true", "yes", "on"}
+HTTPS_ONLY = _env("HTTPS_ONLY", "0").strip().lower() in {"1", "true", "yes", "on"}
 
 SYNC_INTERVAL_HOURS = 12
 

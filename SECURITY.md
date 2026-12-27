@@ -4,7 +4,7 @@
 
 | Version | Supported |
 |---|---|
-| 1.7.6 (latest) | Yes |
+| 1.8.0 (latest) | Yes |
 | Anything older | No |
 
 There is one line of releases and no long-term branch. A fix goes into the

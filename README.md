@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.7.6-fbc711?style=flat-square&labelColor=282b34" alt="Version 1.7.6" />
+  <img src="https://img.shields.io/badge/version-1.8.0-fbc711?style=flat-square&labelColor=282b34" alt="Version 1.8.0" />
   <img src="https://img.shields.io/badge/licence-GPL%20v3-7fd99a?style=flat-square&labelColor=282b34" alt="GPL v3" />
   <img src="https://img.shields.io/badge/image-ghcr.io-5eb6ff?style=flat-square&labelColor=282b34" alt="Image on ghcr.io" />
   <img src="https://img.shields.io/badge/tracking-none-c2c2cc?style=flat-square&labelColor=282b34" alt="No tracking" />
@@ -252,7 +252,7 @@ screensoon/
 │   ├── timezones.py          # which country a time zone belongs to
 │   ├── tmdb.py               # the TMDB client
 │   └── transfer.py           # backup and restore
-├── docs/                     # The screensoon.lightmorphic.com website
+├── docs/                     # The screensoon.com website
 │   └── images/sources/       # The HTML that draws the banner and the diagram
 ├── tests/                    # the test suite
 ├── tools/
@@ -271,6 +271,10 @@ screensoon/
 ├── SECURITY.md
 └── LICENSE
 ```
+
+## Moving from Nextup
+
+Screen Soon was called Nextup until 1.7.6. Change the image line in your compose file to `ghcr.io/gh-lm/screensoon:latest` and pull. Your data is renamed on first start, the old `NEXTUP_` settings still work, and backups made by Nextup restore.
 
 ## History
 

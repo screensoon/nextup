@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from . import db, secretstore
 
 FORMAT = "screensoon-backup"
+OLD_FORMAT = "nextup-backup"
 VERSION = 1
 
 TABLES = [
@@ -82,7 +83,7 @@ class BackupError(ValueError):
 def _check(payload):
     if not isinstance(payload, dict):
         raise BackupError("That file does not contain a Screen Soon backup.")
-    if payload.get("format") != FORMAT:
+    if payload.get("format") not in (FORMAT, OLD_FORMAT):
         raise BackupError("That is not a Screen Soon backup file.")
     version = payload.get("version")
     if not isinstance(version, int) or version > VERSION:

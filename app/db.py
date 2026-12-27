@@ -5,8 +5,17 @@ from flask import g
 
 from . import config
 
+def _adopt_old_database():
+    old = os.path.join(os.path.dirname(config.DB_PATH), "nextup.db")
+    if os.path.exists(config.DB_PATH) or not os.path.exists(old):
+        return
+    for suffix in ("", "-wal", "-shm"):
+        if os.path.exists(old + suffix):
+            os.replace(old + suffix, config.DB_PATH + suffix)
+
 def connect():
     os.makedirs(config.DATA_DIR, exist_ok=True)
+    _adopt_old_database()
     conn = sqlite3.connect(config.DB_PATH, timeout=15)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
@@ -68,6 +77,9 @@ def init_db():
     conn.execute(
         "UPDATE sync_run SET message = 'Details removed: they contained a key.'"
         " WHERE message LIKE '%api_key=%'"
+    )
+    conn.execute(
+        "UPDATE settings SET value = 'Screen Soon' WHERE key = 'mail_from_name' AND value = 'Nextup'"
     )
     row = conn.execute("SELECT 1 FROM admin_user WHERE id = 1").fetchone()
     if row is None:

@@ -281,7 +281,7 @@ def _html_shell(heading, inner="", standfirst="", preheader="", rows=""):
         <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
           <td style="background:{BRAND};border-radius:9px;width:34px;height:34px;
                      text-align:center;vertical-align:middle;
-                     font:700 17px/34px {FONT};color:{ON_BRAND}">N</td>
+                     font:700 17px/34px {FONT};color:{ON_BRAND}">S</td>
           <td style="padding-left:11px;font:800 21px/1.2 {FONT};letter-spacing:-.03em;
                      color:{INK}">Screen Soon</td>
         </tr></table>

@@ -37,14 +37,14 @@ is stored encrypted rather than in an environment file.
 
 ## Links
 
-- Site: https://screensoon.lightmorphic.com/
+- Site: https://screensoon.com/
 - Image: https://github.com/gh-lm/screensoon/pkgs/container/screensoon
-- What's new: https://screensoon.lightmorphic.com/whats-new.html
-- Documentation: https://screensoon.lightmorphic.com/documentation.html
-- Runbook: https://screensoon.lightmorphic.com/runbook.html
-- Security: https://screensoon.lightmorphic.com/security.html
-- Licence: https://screensoon.lightmorphic.com/licence.html
-- Contact: https://screensoon.lightmorphic.com/complaints.html
+- What's new: https://screensoon.com/whats-new
+- Documentation: https://screensoon.com/documentation
+- Runbook: https://screensoon.com/runbook
+- Security: https://screensoon.com/security
+- Licence: https://screensoon.com/licence
+- Contact: https://screensoon.com/complaints
 
 Published by Lightmorphic Ltd, registered in England and Wales, company number
 17423646, 82A James Carter Road, Mildenhall, IP28 7DE.

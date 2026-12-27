@@ -1,7 +1,11 @@
 # Changelog
 
-All notable changes to Screen Soon are recorded here, newest first. Small releases
+All notable changes to Nextup are recorded here, newest first. Small releases
 made close together are described as one. Versions before 1.5.4 were first kept in a different Git repository. They were added here afterwards, with their original release dates.
+
+## [1.8.0], 2026-12-27
+
+- **Nextup is now Screen Soon.** New name, new address (screensoon.com), new image name `ghcr.io/gh-lm/screensoon`. Change the image line in your compose file and pull. Nothing else is needed: the database file is renamed when it first starts, the old `NEXTUP_` settings still work, saved backups restore, and the email sender name follows the new name if you had not changed it.
 
 ## [1.7.6], 2026-12-06
 
@@ -9,7 +13,7 @@ made close together are described as one. Versions before 1.5.4 were first kept 
 
 ## [1.7.3], 2026-11-06
 
-- **Nothing to set up by hand.** Screen Soon now gives its data folder to its own user when it starts, so the first start no longer fails with a permission error and there is no `chown` step. It still runs as that user, not root.
+- **Nothing to set up by hand.** Nextup now gives its data folder to its own user when it starts, so the first start no longer fails with a permission error and there is no `chown` step. It still runs as that user, not root.
 - The base image is updated.
 
 ## [1.7.2], 2026-10-24
@@ -37,11 +41,11 @@ Everything since 1.6.0 in one release. Your data is untouched.
 
 ## [1.6.0], 2026-10-24
 
-Screen Soon no longer assumes you live in the UK. Your data is untouched.
+Nextup no longer assumes you live in the UK. Your data is untouched.
 
 - **A country setting.** Release dates, streaming services and age ratings
   come from the country chosen on the Settings page. The first time you sign
-  in, Screen Soon sets it from your computer's time zone, so South Africa and
+  in, Nextup sets it from your computer's time zone, so South Africa and
   India are told apart even though both may use UK English. Nothing is looked
   up online to do this, and you can change it at any time.
 - **Upgrading:** until a country is set, films show their first home release
@@ -91,7 +95,7 @@ Screen Soon no longer assumes you live in the UK. Your data is untouched.
 
 ## [1.5.5], 2026-10-21
 
-Nothing here changes how you use Screen Soon, and your data is untouched.
+Nothing here changes how you use Nextup, and your data is untouched.
 
 - **Two libraries updated:** Werkzeug to 3.1.9 and cryptography to 50.0.2.
 - **The image is built from one exact base image,** so the same version always
@@ -106,38 +110,38 @@ Nothing here changes how you use Screen Soon, and your data is untouched.
 
 This entry covers every release since 1.5.0 (13 September). It starts with a
 round of fixes after a full code review. Nothing in them changes how you use
-Screen Soon, and your data is untouched.
+Nextup, and your data is untouched.
 
 ### Fixes from the code review
-- **Signing in is tighter.** The first time you sign in with the starter password, Screen Soon makes you choose your own before it shows anything else. Changing your username or password now asks for the current password first, and a refused change alters nothing. Changing the password signs out every other browser. Eight wrong passwords from one address pause sign-in for fifteen minutes.
-- **A sign-in link could send you to another website.** A specially built link could carry you off this site after you signed in. Only plain paths on Screen Soon are followed now.
-- **Your TMDB key could be written into the sync history.** When TMDB could not be reached, the error text included the full address, key and all, and was saved. Errors no longer carry it, and any old message that does is replaced when Screen Soon starts.
+- **Signing in is tighter.** The first time you sign in with the starter password, Nextup makes you choose your own before it shows anything else. Changing your username or password now asks for the current password first, and a refused change alters nothing. Changing the password signs out every other browser. Eight wrong passwords from one address pause sign-in for fifteen minutes.
+- **A sign-in link could send you to another website.** A specially built link could carry you off this site after you signed in. Only plain paths on Nextup are followed now.
+- **Your TMDB key could be written into the sync history.** When TMDB could not be reached, the error text included the full address, key and all, and was saved. Errors no longer carry it, and any old message that does is replaced when Nextup starts.
 - **A TMDB outage no longer wipes the streaming services you had saved.** A film's saved dates and services are only changed when TMDB actually answered.
 - **A show is only marked fresh when every season came through.** A season TMDB would not serve used to be skipped without a word, and the show was left alone for up to two weeks. It is now reported and tried again at the next refresh.
 - **The morning email cannot go out twice.** The day is claimed before sending, so a dropped connection after the mail server accepted the message does not trigger a second copy. After a real failure it waits half an hour before trying again, instead of every two minutes.
 - **Buttons are safe to press twice.** Mark watched, favourite, archive and the maybe list now ask for the state you want rather than flipping the current one, so a double click no longer undoes itself. The archive button says Unarchive on an archived show.
 - **Removing a film asks for a second click,** the same as removing a show does.
 - **Odd values in an address or a form no longer cause an error page.** Page numbers, day counts, the calendar month and year, the mail port and the send time are all read in one careful way.
-- **Screen Soon tells you when it cannot read a saved key.** If secret.key is lost or replaced, a notice names what cannot be read so you can enter it again, instead of the key just looking as if it was never saved.
+- **Nextup tells you when it cannot read a saved key.** If secret.key is lost or replaced, a notice names what cannot be read so you can enter it again, instead of the key just looking as if it was never saved.
 - **Restoring a backup is clearer.** The message says when the file had no keys in it, and you stay signed in. Backup downloads are never cached by the browser, and the documentation says every backup holds your username and a password hash.
 - **One clock.** Which episodes have aired, which are coming and which films are arriving now all use the same local date, so they no longer disagree for the hour after midnight in summer time.
 - **Quicker pages.** The Shows page asks the database fewer questions, the Settings page no longer builds a whole backup to count rows, and Refresh everything now runs in the background instead of holding the page. A long wait asked for by TMDB is capped at ten seconds.
 - **Posters are only kept if they are whole images.** Each download uses its own temporary file, and anything that is not an image or arrives cut short is thrown away.
-- **The sync interval is fixed at twelve hours,** so the SCREENSOON_SYNC_HOURS variable is gone. If you still have it in your compose file it does nothing, and you can delete the line.
+- **The sync interval is fixed at twelve hours,** so the NEXTUP_SYNC_HOURS variable is gone. If you still have it in your compose file it does nothing, and you can delete the line.
 - **Small things:** page titles and a few messages no longer use dashes, unused code was removed, and the release workflow runs the tests before it builds the image.
 
 ### Also in this release
-- **The image is `ghcr.io/gh-lm/screensoon`.** If your `docker-compose.yml` names a
+- **The image is `ghcr.io/gh-lm/nextup`.** If your `docker-compose.yml` names a
   different image, change that one line to:
 
   ```yaml
-      image: ghcr.io/gh-lm/screensoon:latest
+      image: ghcr.io/gh-lm/nextup:latest
   ```
 
   Then `docker compose pull` and `docker compose up -d`. The build is the same
   and your data is untouched.
 - The source, problems and suggestions are at
-  <https://github.com/gh-lm/screensoon>, or by email as before. Releases are built
+  <https://github.com/gh-lm/nextup>, or by email as before. Releases are built
   and published by a workflow when a version tag is pushed.
 - **The season you were working in stays open.** Ticking off the last unwatched
   episode in, say, season two used to close it and open season one instead. The
@@ -162,7 +166,7 @@ Screen Soon, and your data is untouched.
   cookie it used, the light half of every colour token, the light half of all
   nineteen accent colours, and the button style that existed only for the
   switch. Pages stay dark whatever the browser asks for.
-- Because the theme cookie has gone, **Screen Soon sets one cookie, not two**. The
+- Because the theme cookie has gone, **Nextup sets one cookie, not two**. The
   cookies page, the front page and the accessibility page all said two.
 
 ### Legal sub-footer
@@ -210,7 +214,7 @@ This entry covers 1.1.0 to 1.3.0. It starts with a rework of the front page and 
 - **Security headers on every response**: a content security policy that allows
   scripts from nowhere but this app, plus `nosniff`, a referrer policy and a
   refusal to be framed.
-- **The sign-in cookie can be marked Secure** with `SCREENSOON_HTTPS_ONLY=1`, for
+- **The sign-in cookie can be marked Secure** with `NEXTUP_HTTPS_ONLY=1`, for
   installations where every way in is HTTPS.
 - **Restoring a backup is now all or nothing.** Settings were written after the
   transaction had already been committed, so a failure at that point could leave
@@ -268,7 +272,7 @@ The first release. Everything below has been in daily use on a real library of
   or none of it.
 
 ### How it behaves
-- Artwork is fetched once and served by Screen Soon, so no page ever points a browser
+- Artwork is fetched once and served by Nextup, so no page ever points a browser
   at another host.
 - The TMDB key and the mail password are entered in the app and stored
   encrypted, never in an environment file.
@@ -289,14 +293,14 @@ This entry covers 0.4.0 to 0.13.1.
   password are left out of the plain download, and a second button includes them
   as plain text and says so.
 - **The morning email shows the cover of each show and film,** a couple of
-  sentences about it, and a link back to its page in Screen Soon. The artwork is
+  sentences about it, and a link back to its page in Nextup. The artwork is
   attached to the message rather than linked, so no mail client ever calls out
   to fetch it, and the plain text version carries the same descriptions and
   links.
-- A field in Settings for this Screen Soon's own address, which is what the links in
+- A field in Settings for this Nextup's own address, which is what the links in
   the email point at.
 - A setting for **when something counts as watchable.** A programme going out at
-  eleven at night is not really available until the next day, so Screen Soon waits a
+  eleven at night is not really available until the next day, so Nextup waits a
   number of days you choose before putting it in Next up, moving a film into
   Ready to watch, or mentioning it in the email. The default is one day.
 - A **morning email.** Mail server details go in the Settings page, with the
@@ -372,7 +376,7 @@ This entry covers 0.1.0 to 0.3.0, the first working version and the first two ad
   stay out of Next up, the calendar and Coming soon until you press Start
   watching.
 - Films now show **when they reach streaming**, not just when they were in
-  cinemas. Screen Soon reads the digital, physical and TV release dates from TMDB and
+  cinemas. Nextup reads the digital, physical and TV release dates from TMDB and
   prefers a UK one, falling back to Ireland then the US.
 - Films also show **which UK services carry them**, using the JustWatch data
   TMDB publishes. Subscription, free and ad-supported services are listed;
@@ -398,5 +402,5 @@ This entry covers 0.1.0 to 0.3.0, the first working version and the first two ad
   no page ever points a browser at a third-party host.
 - Light and dark themes, following the system by default, plus a 20-colour
   accent picker.
-- Single-user sign-in with a starter account of admin / screensoon that the app
+- Single-user sign-in with a starter account of admin / nextup that the app
   nags you to change.
